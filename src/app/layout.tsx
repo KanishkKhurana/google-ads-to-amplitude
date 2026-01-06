@@ -5,6 +5,7 @@ import { Barlow } from "next/font/google";
 import { Footer } from "@/app/_components/footer";
 import { HeaderNav } from "@/app/_components/header-nav";
 import { PageTracking } from "@/app/_components/page-tracking";
+import { GoogleAdsTracking } from "@/app/_components/google-ads-tracking";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GOOGLE_ANALYTICS_TAG_ID } from "./_constants";
@@ -38,6 +39,7 @@ export default function RootLayout({
             {children}
             <Footer />
           </div>
+          <GoogleAdsTracking />
           <PageTracking />
         </AmpliProvider>
       </body>

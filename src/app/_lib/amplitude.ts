@@ -7,9 +7,12 @@ import {
   AMPLITUDE_LOGGING,
   AMPLITUDE_PAGE_LOOKUP,
 } from "../_constants";
+import { captureAttributionFromUrl, getStoredAttribution } from "./attribution";
 
 export async function initializeAmplitude(setLoaded: (loaded: boolean) => void) {
   if (IS_PROD && AMPLITUDE_KEY) {
+    const attribution = captureAttributionFromUrl() ?? getStoredAttribution();
+
     amplitude.init(AMPLITUDE_KEY, undefined, {
       serverUrl: AMPLITUDE_SERVER_URL,
       identityStorage: "none",
@@ -31,6 +34,17 @@ export async function initializeAmplitude(setLoaded: (loaded: boolean) => void) 
     ampli.load({
       client: { instance: amplitude, configuration: {} },
     });
+
+    if (attribution) {
+      const identify = new amplitude.Identify();
+      Object.entries(attribution).forEach(([key, value]) => {
+        if (value) {
+          identify.set(key, value);
+        }
+      });
+      amplitude.identify(identify);
+    }
+
     // Set loaded to true
     setLoaded(true);
     // Output that Amplitude has been initialized
